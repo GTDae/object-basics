@@ -30,3 +30,22 @@
   console.log(usersMapped[0].fullName); // John Smith
   console.log(usersMapped);
 }
+
+// Sort users by age. sort changes the original array in place.
+// The compare function returns a negative number when a should come first.
+{
+  function sortByAge(users) {
+    users.sort((a, b) => a.age - b.age);
+  }
+
+  const john = { name: "John", age: 25 };
+  const pete = { name: "Pete", age: 30 };
+  const mary = { name: "Mary", age: 28 };
+
+  const users = [pete, john, mary];
+  sortByAge(users);
+
+  console.log(users[0].name); // John
+  console.log(users[1].name); // Mary
+  console.log(users[2].name); // Pete
+}
