@@ -11,3 +11,22 @@
 
   console.log(names); // [ 'John', 'Pete', 'Mary' ]
 }
+
+// Map to objects. Build new objects with a fullName made from name and surname.
+// The round brackets around the object matter. Without them the arrow function
+// reads the curly braces as a function body, not as an object.
+{
+  const john = { name: "John", surname: "Smith", id: 1 };
+  const pete = { name: "Pete", surname: "Hunt", id: 2 };
+  const mary = { name: "Mary", surname: "Key", id: 3 };
+
+  const users = [john, pete, mary];
+  const usersMapped = users.map((user) => ({
+    fullName: `${user.name} ${user.surname}`,
+    id: user.id,
+  }));
+
+  console.log(usersMapped[0].id); // 1
+  console.log(usersMapped[0].fullName); // John Smith
+  console.log(usersMapped);
+}
