@@ -49,3 +49,19 @@
   console.log(users[1].name); // Mary
   console.log(users[2].name); // Pete
 }
+
+// Get average age. reduce adds up the ages, then the total is divided by the number of users.
+{
+  function getAverageAge(users) {
+    const totalAge = users.reduce((total, user) => total + user.age, 0);
+    return totalAge / users.length;
+  }
+
+  const john = { name: "John", age: 25 };
+  const pete = { name: "Pete", age: 30 };
+  const mary = { name: "Mary", age: 29 };
+
+  const users = [john, pete, mary];
+
+  console.log(getAverageAge(users)); // (25 + 30 + 29) / 3 = 28
+}
